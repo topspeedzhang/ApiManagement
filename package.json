@@ -1,0 +1,20 @@
+{
+  "name": "accountmgmt-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:all": "concurrently --names \"backend,frontend\" --prefix-colors \"cyan,magenta\" \"npm run backend:dev\" \"npm run dev\"",
+    "dev:stop": "bash scripts/stop-dev.sh",
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "tauri": "tauri",
+    "tauri:dev": "cd frontend && npx tauri dev",
+    "tauri:build": "cd frontend && npx tauri build",
+    "backend:dev": "cd backend && .venv/bin/uvicorn accountmgmt.app:app --reload --host 127.0.0.1 --port 8000",
+    "test:backend": "cd backend && .venv/bin/pytest -v"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "concurrently": "^9.2.1"
+  }
+}

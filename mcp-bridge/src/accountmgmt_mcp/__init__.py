@@ -1,0 +1,1 @@
+"""AccountManagement MCP stdio bridge."""

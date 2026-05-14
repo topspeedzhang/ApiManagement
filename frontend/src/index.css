@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-vault-bg text-vault-text font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-vault-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #d9d9dd;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #b5b5c0;
+  }
+}
+
+@layer components {
+  /* ── Buttons ──────────────────────────────────────────────────────────── */
+
+  /* Primary: Cohere near-black pill */
+  .btn-primary {
+    @apply inline-flex items-center justify-center
+           px-6 py-3 text-sm font-medium text-white
+           bg-vault-primary hover:bg-black
+           transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-offset-2
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    border-radius: 32px;
+    --tw-ring-color: rgb(23 23 28 / 0.4);
+  }
+
+  /* Secondary: transparent with border (outline pill) */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center
+           px-5 py-2.5 text-sm font-medium text-vault-text
+           bg-transparent hover:bg-vault-stone
+           border border-vault-border
+           transition-colors duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    border-radius: 32px;
+  }
+
+  /* Ghost: text-link style, no border */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center
+           px-3 py-2 text-sm text-vault-muted
+           hover:text-vault-text hover:bg-vault-stone
+           rounded-lg transition-colors duration-150;
+  }
+
+  /* Danger: red pill */
+  .btn-danger {
+    @apply inline-flex items-center justify-center
+           px-5 py-2.5 text-sm font-medium text-white
+           bg-vault-danger hover:bg-red-800
+           transition-colors duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    border-radius: 32px;
+  }
+
+  /* ── Card ──────────────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-vault-surface border border-vault-border p-5;
+    border-radius: 8px;
+  }
+
+  /* ── Form inputs ───────────────────────────────────────────────────────── */
+  .input {
+    @apply w-full bg-vault-surface border border-vault-border
+           rounded-lg px-3 py-2.5
+           text-vault-text placeholder-vault-muted
+           text-sm leading-snug
+           focus:outline-none focus:border-vault-accent focus:ring-1 focus:ring-vault-accent
+           transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-xs font-medium text-vault-muted uppercase tracking-wide mb-1.5;
+  }
+
+  /* ── Badges ─────────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Coral chip — Cohere taxonomy style */
+  .badge-indigo {
+    @apply badge bg-transparent text-vault-coral border border-vault-coral/40;
+  }
+
+  .badge-green {
+    @apply badge bg-green-50 text-green-700 border border-green-200;
+  }
+
+  .badge-red {
+    @apply badge bg-red-50 text-vault-danger border border-red-200;
+  }
+
+  .badge-yellow {
+    @apply badge bg-yellow-50 text-yellow-700 border border-yellow-200;
+  }
+
+  /* ── Alert boxes ─────────────────────────────────────────────────────────── */
+  .alert-error {
+    @apply p-3 rounded-lg bg-red-50 border border-red-200 text-vault-danger text-sm;
+  }
+
+  .alert-success {
+    @apply p-3 rounded-lg bg-green-50 border border-green-200 text-green-700 text-sm;
+  }
+
+  .alert-info {
+    @apply p-3 rounded-lg bg-blue-50 border border-blue-200 text-vault-accent text-sm;
+  }
+
+  .alert-warning {
+    @apply p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-sm;
+  }
+}

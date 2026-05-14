@@ -1,0 +1,67 @@
+# Build artifacts
+dist/
+build/
+target/
+*.app
+*.dmg
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.npm/
+.pnp/
+.pnp.js
+.yarn/
+*.log
+.cache/
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/Cargo.lock.bak
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Local secrets / runtime
+*.env
+.env.local
+*.sqlite
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+vault.header.json
+runtime.json
+runtime.sock
+.lock
+
+# Application data dir (real data goes to ~/Library/Application Support/)
+local-data/
+
+# Test artifacts
+test-vault/
+test-results/
+coverage/
+
+# Generated files
+*.generated.*
+src-tauri/gen/

@@ -1,0 +1,55 @@
+[project]
+name = "accountmgmt"
+version = "0.1.0"
+description = "Local encrypted API Key asset management dashboard (M1)"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "zhang.xicen" }]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "sqlalchemy>=2.0.36",
+    "argon2-cffi>=23.1",
+    "cryptography>=43.0",
+    # pysqlcipher3 wheels don't build on macOS arm64; sqlcipher3 ships pre-built arm64 wheels.
+    "sqlcipher3>=0.5.0",
+    "click>=8.1",
+    "httpx>=0.27",
+    "mnemonic>=0.21",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.7",
+    "mypy>=1.13",
+    "pip-audit>=2.7",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+accountmgmt-backend = "accountmgmt.__main__:main"
+accountmgmt-cli = "accountmgmt.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "B", "UP", "SIM", "S"]
+ignore = ["S101"]  # allow `assert` in tests

@@ -1,0 +1,39 @@
+[package]
+name = "accountmgmt"
+version = "0.1.0"
+description = "AccountManagement — Local Encrypted API Key Vault"
+authors = ["zhang.xicen"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary to make the lib name different from
+# the bin name. This makes it possible to split functionality that should only be available on
+# desktop (Tauri) from functionality that should be available both on desktop and on the web
+# (the lib).
+name = "accountmgmt_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+block2 = "0.6"
+core-foundation = "0.10"
+core-foundation-sys = "0.8"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
